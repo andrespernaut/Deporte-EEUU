@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#170c06" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CourtSide" />
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ea580c'/%3E%3Cstop offset='100%25' stop-color='%23130c08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='148' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Cpath d='M152 152L360 360M360 152L152 360' stroke='%23fb923c' stroke-width='26' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="app-touch-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ea580c'/%3E%3Cstop offset='100%25' stop-color='%23130c08'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='148' fill='none' stroke='%23ffffff' stroke-width='26'/%3E%3Cpath d='M152 152L360 360M360 152L152 360' stroke='%23fb923c' stroke-width='26' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>CourtSide</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            bg: '#0b0e14',
+            card: '#141923',
+            cardHover: '#1a2130',
+            borderSubtle: 'rgba(255,255,255,0.07)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #141923;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background 0.35s ease;
+    }
+
+    /* Dynamic Full-Page League Dark Themes */
+    body.theme-nba {
+      background-color: #170c06;
+      background-image:
+        radial-gradient(ellipse 110% 60% at 50% 0%, rgba(234, 88, 12, 0.28) 0%, rgba(154, 52, 18, 0.14) 50%, transparent 85%),
+        radial-gradient(ellipse 100% 55% at 50% 100%, rgba(194, 65, 12, 0.20) 0%, transparent 80%),
+        linear-gradient(180deg, #211108 0%, #160c06 50%, #110905 100%);
+      background-attachment: fixed;
+    }
+    body.theme-nfl {
+      background-color: #061810;
+      background-image:
+        radial-gradient(ellipse 110% 60% at 50% 0%, rgba(16, 185, 129, 0.26) 0%, rgba(6, 95, 70, 0.14) 50%, transparent 85%),
+        radial-gradient(ellipse 100% 55% at 50% 100%, rgba(5, 150, 105, 0.20) 0%, transparent 80%),
+        linear-gradient(180deg, #092116 0%, #06160f 50%, #05110c 100%);
+      background-attachment: fixed;
+    }
+    body.theme-cal {
+      background-color: #0b0e14;
+      background-image:
+        radial-gradient(ellipse 95% 42% at 50% -6%, rgba(56, 189, 248, 0.14) 0%, rgba(15, 23, 42, 0.08) 44%, transparent 75%),
+        linear-gradient(180deg, #0b1018 0%, #0b0e14 100%);
+      background-attachment: fixed;
+    }
+
+    body.theme-nba .top-header,
+    body.theme-nba .bottom-nav {
+      background: rgba(23, 12, 6, 0.88);
+    }
+    body.theme-nfl .top-header,
+    body.theme-nfl .bottom-nav {
+      background: rgba(6, 24, 16, 0.88);
+    }
+
+    /* Modern Tabular Numbers (Inter, clean non-monospace) */
+    .num-clean {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Sticky Top Header & App Shell */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: var(--safe-top);
+      background: rgba(11, 14, 20, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: background 0.35s ease;
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding-bottom: calc(88px + var(--safe-bottom));
+    }
+
+    /* Fixed Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-bottom: var(--safe-bottom);
+      background: rgba(11, 14, 20, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background 0.35s ease;
+    }
+
+    .bottom-nav > div {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Cards & League Accents */
+    .nba-card {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .nba-card.watched {
+      opacity: 0.52;
+    }
+
+    .bills-card {
+      border: 1.5px solid rgba(0, 82, 204, 0.85);
+      box-shadow: 0 0 0 1px rgba(198, 12, 48, 0.55), 0 8px 24px -8px rgba(0, 51, 141, 0.45);
+    }
+
+    /* Skeleton & Status Animations */
+    .skeleton {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.04) 25%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .live-dot {
+      animation: pulseLive 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .animate-spin-fast {
+      animation: spinFast 0.75s linear infinite;
+    }
+
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Calendar Day Cells (NHL Light Blue / MLB Green) */
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .cal-day:active {
+      transform: scale(0.93);
+    }
+
+    .cal-day.today {
+      border-color: rgba(96, 165, 250, 0.65);
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .cal-day.has-nhl {
+      background: rgba(56, 189, 248, 0.28);
+      border-color: rgba(56, 189, 248, 0.7);
+      color: #e0f2fe;
+    }
+
+    .cal-day.has-mlb {
+      background: rgba(34, 197, 94, 0.28);
+      border-color: rgba(34, 197, 94, 0.7);
+      color: #dcfce7;
+    }
+
+    .cal-day.has-both {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.42) 50%, rgba(34, 197, 94, 0.42) 50%);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .cal-day.selected {
+      box-shadow: 0 0 0 2px #ffffff;
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body class="theme-nba">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="max-w-[520px] mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="header-logo-box" class="w-10 h-10 rounded-xl bg-white/[0.06] border border-orange-500/30 flex items-center justify-center shrink-0 overflow-hidden p-1 transition">
+          <img id="header-league-logo" src="https://a.espncdn.com/i/teamlogos/leagues/500/nba.png" alt="NBA" class="w-full h-full object-contain" />
+          <svg id="header-logo-fallback" class="hidden w-5 h-5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+            <path d="M16 2v4"></path>
+            <path d="M8 2v4"></path>
+            <path d="M3 10h18"></path>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 id="header-title" class="text-[16px] font-extrabold tracking-tight text-white truncate">NBA</h1>
+            <span id="header-league-badge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30">NHL · MLB</span>
+          </div>
+          <p id="last-updated-text" class="text-[11px] text-slate-400 truncate">Sin actualizar</p>
+        </div>
+      </div>
+
+      <button id="refresh-btn" onclick="refreshActiveTab(true)" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.11] active:scale-95 border border-white/10 text-xs font-semibold text-slate-200 transition">
+        <svg id="refresh-icon" class="w-3.5 h-3.5 text-orange-400 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+          <path d="M16 16h5v5"></path>
+        </svg>
+        <span>Actualizar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT SHELL -->
+  <main class="app-shell px-3.5">
+
+    <!-- ==================== TAB 1: NBA ==================== -->
+    <section id="tab-nba" class="space-y-3.5 pt-3">
+      <!-- Mode Switcher & Date Picker -->
+      <div class="bg-[#141923]/90 border border-white/[0.07] rounded-2xl p-1.5 space-y-2">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="nba-mode-anoche" onclick="setNbaMode('anoche')" class="py-2 rounded-xl text-xs font-bold transition bg-orange-500/20 text-orange-300 border border-orange-500/35">
+            🌙 Anoche
+          </button>
+          <button id="nba-mode-estanoche" onclick="setNbaMode('estanoche')" class="py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 border border-transparent">
+            🏀 Esta noche
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between px-1 pt-0.5">
+          <button onclick="shiftNbaDate(-1)" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300 active:scale-95 transition" aria-label="Día anterior">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="text-center">
+            <div id="nba-date-label" class="text-sm font-bold text-slate-100 capitalize">Cargando fecha...</div>
+          </div>
+          <button onclick="shiftNbaDate(1)" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300 active:scale-95 transition" aria-label="Día siguiente">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- NBA Games Container -->
+      <div id="nba-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: NFL ==================== -->
+    <section id="tab-nfl" class="hidden space-y-3.5 pt-3">
+      <!-- Week Selector & Show Scores -->
+      <div class="bg-[#141923]/90 border border-white/[0.07] rounded-2xl p-3 space-y-3">
+        <div class="flex items-center justify-between">
+          <button onclick="shiftNflWeek(-1)" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300 active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <div class="text-center">
+            <div id="nfl-week-label" class="text-sm font-extrabold text-white">Semana NFL</div>
+            <div id="nfl-week-sub" class="text-[11px] text-slate-400">Horario peninsular (España)</div>
+          </div>
+          <button onclick="shiftNflWeek(1)" class="w-9 h-9 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300 active:scale-95 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-white/[0.06]">
+          <span class="text-xs font-semibold text-slate-300">Mostrar resultados</span>
+          <button id="nfl-show-scores-btn" onclick="toggleNflGlobalScores()" role="switch" aria-checked="false" class="relative w-11 h-6 rounded-full bg-slate-700 transition-colors duration-200 focus:outline-none">
+            <span id="nfl-show-scores-knob" class="absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow transition-transform duration-200"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- NFL Games Container -->
+      <div id="nfl-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: CALENDARIO (SABRES & BLUE JAYS) ==================== -->
+    <section id="tab-cal" class="hidden space-y-3.5 pt-3">
+      <!-- Tonight Alert Box -->
+      <div id="cal-tonight-box" class="bg-[#141923] border border-white/[0.08] rounded-2xl p-3.5">
+        <div class="skeleton h-12 rounded-xl"></div>
+      </div>
+
+      <!-- Filters & View Switcher -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button onclick="setCalFilter('all')" id="cal-filter-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 whitespace-nowrap">Todos</button>
+          <button onclick="setCalFilter('buf')" id="cal-filter-buf" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141923] text-slate-400 border border-white/[0.07] whitespace-nowrap">🏒 Sabres</button>
+          <button onclick="setCalFilter('tor')" id="cal-filter-tor" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141923] text-slate-400 border border-white/[0.07] whitespace-nowrap">⚾ Blue Jays</button>
+        </div>
+
+        <div class="flex bg-[#141923] border border-white/[0.07] rounded-xl p-0.5 shrink-0">
+          <button onclick="setCalView('calendar')" id="cal-view-calendar" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white">Mes</button>
+          <button onclick="setCalView('list')" id="cal-view-list" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400">Lista</button>
+        </div>
+      </div>
+
+      <!-- Monthly Calendar View -->
+      <div id="cal-month-container" class="bg-[#141923] border border-white/[0.07] rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <button onclick="shiftCalMonth(-1)" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <h2 id="cal-month-title" class="text-sm font-extrabold text-white capitalize">Diciembre 2026</h2>
+          <button onclick="shiftCalMonth(1)" class="w-8 h-8 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] flex items-center justify-center text-slate-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-500">
+          <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+        </div>
+
+        <div id="cal-grid" class="grid grid-cols-7 gap-1"></div>
+
+        <div class="flex items-center justify-center gap-4 pt-1 text-[11px] text-slate-400">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#38bdf8]/40 border border-[#38bdf8]"></span>Sabres (NHL)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#22c55e]/40 border border-[#22c55e]"></span>Blue Jays (MLB)</span>
+        </div>
+      </div>
+
+      <!-- Selected Day / List Games Container -->
+      <div id="cal-games-list" class="space-y-2.5"></div>
+    </section>
+
+    <!-- Subtle Footer with Demo Mode Toggle -->
+    <footer class="pt-6 pb-4 text-center">
+      <p class="text-[11px] text-slate-500">Datos en directo vía ESPN · Horario España (CET/CEST)</p>
+      <button onclick="toggleDemoMode()" id="demo-mode-btn" class="mt-2 text-[11px] text-slate-500 hover:text-slate-300 underline decoration-dotted">
+        Probar con datos simulados
+      </button>
+    </footer>
+  </main>
+
+  <!-- FIXED BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <div class="grid grid-cols-3 h-16 px-2">
+      <button onclick="switchTab('nba')" id="nav-nba" class="flex flex-col items-center justify-center gap-1 text-orange-400 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M3.6 9h16.8"></path>
+          <path d="M3.6 15h16.8"></path>
+          <path d="M11.5 3a17 17 0 0 0 0 18"></path>
+          <path d="M12.5 3a17 17 0 0 1 0 18"></path>
+        </svg>
+        <span class="text-[11px] font-bold">NBA</span>
+      </button>
+
+      <button onclick="switchTab('nfl')" id="nav-nfl" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="12" cy="12" rx="9" ry="5.5" transform="rotate(-35 12 12)"></ellipse>
+          <path d="M9.5 9.5l5 5"></path>
+          <path d="M10.5 13.5l3-3"></path>
+        </svg>
+        <span class="text-[11px] font-bold">NFL</span>
+      </button>
+
+      <button onclick="switchTab('cal')" id="nav-cal" class="flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <path d="M16 2v4"></path>
+          <path d="M8 2v4"></path>
+          <path d="M3 10h18"></path>
+        </svg>
+        <span class="text-[11px] font-bold">Calendario</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* ==========================================================================
+       1. STATE & CONSTANTS
+    ========================================================================== */
+    const STORAGE_WATCHED = 'courtside_watched_nba_v1';
+    const STORAGE_CACHE_PREFIX = 'courtside_cache_v2_';
+
+    const state = {
+      activeTab: 'nba',
+      demoMode: false,
+
+      // NBA State
+      nbaMode: 'anoche', // 'anoche' | 'estanoche'
+      nbaDateStr: '',    // YYYYMMDD (US ET date)
+      nbaGames: [],
+      nbaExpanded: {},
+      nbaSpoilerStep: {}, // id -> 0 | 1 (confirm) | 2 (revealed)
+      watchedNba: loadWatched(),
+
+      // NFL State
+      nflSeasonType: 2,
+      nflWeek: null,
+      nflMaxWeek: 18,
+      nflGames: [],
+      nflGlobalScores: false,
+      nflIndividualScores: {},
+      nflExpanded: {},
+      nflSpoilerStep: {},
+
+      // Calendar State (Sabres & Blue Jays)
+      calLoaded: false,
+      calEvents: [],
+      calFilter: 'all', // 'all' | 'buf' | 'tor'
+      calView: 'calendar', // 'calendar' | 'list'
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(), // 0-11
+      calSelectedDay: null, // 'YYYY-MM-DD' in Europe/Madrid
+      calRevealed: {}
+    };
+
+    const MONTHS_ES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+    /* ==========================================================================
+       2. TIMEZONE & DATE HELPERS (SPAIN Europe/Madrid + US ET)
+    ========================================================================== */
+    function getUsEtDateStr(offsetDays = 0) {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/New_York',
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(now).split('-');
+      const d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+      d.setUTCDate(d.getUTCDate() + offsetDays);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return `${y}${m}${day}`;
+    }
+
+    function shiftYYYYMMDD(yyyymmdd, delta) {
+      const y = Number(yyyymmdd.slice(0, 4));
+      const m = Number(yyyymmdd.slice(4, 6)) - 1;
+      const d = Number(yyyymmdd.slice(6, 8));
+      const dt = new Date(Date.UTC(y, m, d));
+      dt.setUTCDate(dt.getUTCDate() + delta);
+      return `${dt.getUTCFullYear()}${String(dt.getUTCMonth() + 1).padStart(2, '0')}${String(dt.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function formatYYYYMMDDPretty(yyyymmdd) {
+      const y = Number(yyyymmdd.slice(0, 4));
+      const m = Number(yyyymmdd.slice(4, 6)) - 1;
+      const d = Number(yyyymmdd.slice(6, 8));
+      const dt = new Date(Date.UTC(y, m, d, 12, 0, 0));
+      return new Intl.DateTimeFormat('es-ES', {
+        weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'
+      }).format(dt);
+    }
+
+    function formatSpainTime(isoStr) {
+      if (!isoStr) return '--:--';
+      try {
+        return new Intl.DateTimeFormat('es-ES', {
+          timeZone: 'Europe/Madrid',
+          hour: '2-digit', minute: '2-digit', hour12: false
+        }).format(new Date(isoStr));
+      } catch { return '--:--'; }
+    }
+
+    function formatSpainDayTime(isoStr) {
+      if (!isoStr) return '';
+      try {
+        const dt = new Date(isoStr);
+        const wd = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short' }).format(dt);
+        const day = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', day: 'numeric' }).format(dt);
+        const mon = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', month: 'short' }).format(dt);
+        const tm = formatSpainTime(isoStr);
+        return `${capitalize(wd.replace('.', ''))} ${day} ${mon.replace('.', '')} · ${tm}`;
+      } catch { return ''; }
+    }
+
+    function getSpainDateKey(isoStr) {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Madrid',
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date(isoStr));
+    }
+
+    function capitalize(s) {
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+    }
+
+    function hexToRgba(hex, alpha) {
+      if (!hex) return `rgba(30, 41, 59, ${alpha})`;
+      const clean = String(hex).replace('#', '');
+      if (clean.length !== 6) return `rgba(30, 41, 59, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function parseClockSeconds(clockStr) {
+      if (!clockStr) return 0;
+      const str = String(clockStr).trim();
+      if (str.includes(':')) {
+        const [m, s] = str.split(':');
+        return (Number(m) || 0) * 60 + (parseFloat(s) || 0);
+      }
+      return parseFloat(str) || 0;
+    }
+
+    /* ==========================================================================
+       3. STORAGE & FETCH WITH CACHE
+    ========================================================================== */
+    function loadWatched() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_WATCHED) || '{}'); }
+      catch { return {}; }
+    }
+
+    function saveWatched() {
+      try { localStorage.setItem(STORAGE_WATCHED, JSON.stringify(state.watchedNba)); }
+      catch {}
+    }
+
+    async function fetchJsonCached(url, force = false) {
+      const key = STORAGE_CACHE_PREFIX + url;
+      if (!force) {
+        try {
+          const cached = sessionStorage.getItem(key);
+          if (cached) return JSON.parse(cached);
+        } catch {}
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      try { sessionStorage.setItem(key, JSON.stringify(data)); } catch {}
+      return data;
+    }
+
+    function updateTimestamp() {
+      const now = new Intl.DateTimeFormat('es-ES', {
+        timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit'
+      }).format(new Date());
+      document.getElementById('last-updated-text').textContent = state.demoMode
+        ? `Modo simulado · ${now}`
+        : `Actualizado a las ${now}`;
+    }
+
+    function setRefreshing(isLoading) {
+      const icon = document.getElementById('refresh-icon');
+      if (isLoading) icon.classList.add('animate-spin-fast');
+      else icon.classList.remove('animate-spin-fast');
+    }
+
+    /* ==========================================================================
+       4. NAVIGATION
+    ========================================================================== */
+    function switchTab(tab) {
+      state.activeTab = tab;
+
+      document.body.classList.remove('theme-nba', 'theme-nfl', 'theme-cal');
+      document.body.classList.add(`theme-${tab}`);
+
+      const bgHex = tab === 'nba' ? '#170c06' : tab === 'nfl' ? '#061810' : '#0b0e14';
+      document.documentElement.style.backgroundColor = bgHex;
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeColorMeta) themeColorMeta.setAttribute('content', bgHex);
+
+      ['nba', 'nfl', 'cal'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.classList.remove('text-orange-400', 'text-emerald-400', 'text-sky-400', 'text-slate-400');
+        if (t === tab) {
+          navBtn.classList.add(t === 'nba' ? 'text-orange-400' : t === 'nfl' ? 'text-emerald-400' : 'text-sky-400');
+        } else {
+          navBtn.classList.add('text-slate-400');
+        }
+      });
+
+      const badge = document.getElementById('header-league-badge');
+      const headerTitle = document.getElementById('header-title');
+      const logoBox = document.getElementById('header-logo-box');
+      const leagueLogo = document.getElementById('header-league-logo');
+      const logoFallback = document.getElementById('header-logo-fallback');
+      const refreshIcon = document.getElementById('refresh-icon');
+
+      if (tab === 'nba') {
+        headerTitle.textContent = 'NBA';
+        badge.classList.add('hidden');
+        logoBox.className = 'w-10 h-10 rounded-xl bg-white/[0.06] border border-orange-500/30 flex items-center justify-center shrink-0 overflow-hidden p-1 transition';
+        leagueLogo.src = 'https://a.espncdn.com/i/teamlogos/leagues/500/nba.png';
+        leagueLogo.alt = 'NBA';
+        leagueLogo.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+        refreshIcon.classList.remove('text-emerald-400', 'text-sky-400');
+        refreshIcon.classList.add('text-orange-400');
+      } else if (tab === 'nfl') {
+        headerTitle.textContent = 'NFL';
+        badge.classList.add('hidden');
+        logoBox.className = 'w-10 h-10 rounded-xl bg-white/[0.06] border border-emerald-500/30 flex items-center justify-center shrink-0 overflow-hidden p-1 transition';
+        leagueLogo.src = 'https://a.espncdn.com/i/teamlogos/leagues/500/nfl.png';
+        leagueLogo.alt = 'NFL';
+        leagueLogo.classList.remove('hidden');
+        logoFallback.classList.add('hidden');
+        refreshIcon.classList.remove('text-orange-400', 'text-sky-400');
+        refreshIcon.classList.add('text-emerald-400');
+        if (!state.nflGames.length) loadNfl(false);
+      } else {
+        headerTitle.textContent = 'Calendario';
+        badge.textContent = 'NHL · MLB';
+        badge.className = 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30';
+        logoBox.className = 'w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500/20 to-emerald-600/15 border border-sky-500/30 flex items-center justify-center shrink-0 transition';
+        leagueLogo.classList.add('hidden');
+        logoFallback.classList.remove('hidden');
+        refreshIcon.classList.remove('text-orange-400', 'text-emerald-400');
+        refreshIcon.classList.add('text-sky-400');
+        if (!state.calLoaded) loadCalendar(false);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function refreshActiveTab(force = true) {
+      if (state.activeTab === 'nba') loadNba(force);
+      else if (state.activeTab === 'nfl') loadNfl(force);
+      else loadCalendar(force);
+    }
+
+    function toggleDemoMode() {
+      state.demoMode = !state.demoMode;
+      const btn = document.getElementById('demo-mode-btn');
+      btn.textContent = state.demoMode ? 'Volver a datos reales (ESPN)' : 'Probar con datos simulados';
+      refreshActiveTab(true);
+    }
+
+    /* ==========================================================================
+       5. TAB 1: NBA — LIVE DATA & ANTI-SPOILER ENGINE
+    ========================================================================== */
+    function setNbaMode(mode) {
+      state.nbaMode = mode;
+      state.nbaDateStr = mode === 'anoche' ? getUsEtDateStr(-1) : getUsEtDateStr(0);
+      updateNbaModeUI();
+      loadNba(false);
+    }
+
+    function shiftNbaDate(delta) {
+      state.nbaDateStr = shiftYYYYMMDD(state.nbaDateStr, delta);
+      const todayEt = getUsEtDateStr(0);
+      state.nbaMode = state.nbaDateStr >= todayEt ? 'estanoche' : 'anoche';
+      updateNbaModeUI();
+      loadNba(false);
+    }
+
+    function updateNbaModeUI() {
+      const btnA = document.getElementById('nba-mode-anoche');
+      const btnE = document.getElementById('nba-mode-estanoche');
+      const activeCls = 'py-2 rounded-xl text-xs font-bold transition bg-orange-500/20 text-orange-300 border border-orange-500/35';
+      const idleCls = 'py-2 rounded-xl text-xs font-bold transition text-slate-400 hover:text-slate-200 border border-transparent';
+      btnA.className = state.nbaMode === 'anoche' ? activeCls : idleCls;
+      btnE.className = state.nbaMode === 'estanoche' ? activeCls : idleCls;
+      document.getElementById('nba-date-label').textContent = formatYYYYMMDDPretty(state.nbaDateStr);
+    }
+
+    function renderNbaSkeletons() {
+      const list = document.getElementById('nba-list');
+      list.innerHTML = Array.from({ length: 4 }).map(() => `
+        <div class="nba-card bg-[#141923] p-4 space-y-3">
+          <div class="flex justify-between">
+            <div class="skeleton h-4 w-14 rounded"></div>
+            <div class="skeleton h-5 w-24 rounded-lg"></div>
+          </div>
+          <div class="flex items-center justify-around py-2">
+            <div class="skeleton w-14 h-14 rounded-full"></div>
+            <div class="skeleton h-8 w-20 rounded-lg"></div>
+            <div class="skeleton w-14 h-14 rounded-full"></div>
+          </div>
+          <div class="skeleton h-1.5 w-full rounded-full"></div>
+        </div>
+      `).join('');
+    }
+
+    async function loadNba(force = false) {
+      setRefreshing(true);
+      renderNbaSkeletons();
+
+      if (state.demoMode) {
+        state.nbaGames = getDemoNbaGames();
+        renderNbaList();
+        updateTimestamp();
+        setRefreshing(false);
+        return;
+      }
+
+      try {
+        const url = `https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${state.nbaDateStr}`;
+        const data = await fetchJsonCached(url, force);
+        const events = data?.events || [];
+
+        if (!events.length) {
+          state.nbaGames = [];
+          renderNbaList();
+          updateTimestamp();
+          setRefreshing(false);
+          return;
+        }
+
+        // Fetch full summary for finished games to analyze play-by-play, shooting stats, and +/-
+        const summaries = await Promise.allSettled(
+          events.map(ev => {
+            const st = ev.competitions?.[0]?.status?.type?.state;
+            if (st === 'post') {
+              return fetchJsonCached(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${ev.id}`, force);
+            }
+            return Promise.resolve(null);
+          })
+        );
+
+        state.nbaGames = events.map((ev, idx) => {
+          const sum = summaries[idx]?.status === 'fulfilled' ? summaries[idx].value : null;
+          return buildNbaGameModel(ev, sum);
+        }).filter(Boolean);
+
+        renderNbaList();
+        updateTimestamp();
+      } catch (err) {
+        document.getElementById('nba-list').innerHTML = `
+          <div class="bg-[#141923] border border-red-500/20 rounded-2xl p-5 text-center space-y-2">
+            <p class="text-sm font-bold text-red-400">Error al cargar partidos de NBA</p>
+            <p class="text-xs text-slate-400">Revisa tu conexión o pulsa Actualizar.</p>
+          </div>
+        `;
+      } finally {
+        setRefreshing(false);
+      }
+    }
+
+    function extractTeamStatsMap(boxTeams, teamAbbr) {
+      const empty = { fgPct: '-', fgMa: '', tpPct: '-', tpMa: '', ftPct: '-', reb: '-', ast: '-' };
+      if (!Array.isArray(boxTeams)) return empty;
+      const entry = boxTeams.find(t => (t.team?.abbreviation || '').toUpperCase() === teamAbbr.toUpperCase());
+      if (!entry || !Array.isArray(entry.statistics)) return empty;
+
+      const byName = {};
+      entry.statistics.forEach(s => {
+        if (s.name) byName[s.name] = s.displayValue;
+      });
+      return {
+        fgPct: byName.fieldGoalPct || '-',
+        fgMa: byName['fieldGoalsMade-fieldGoalsAttempted'] || '',
+        tpPct: byName.threePointFieldGoalPct || '-',
+        tpMa: byName['threePointFieldGoalsMade-threePointFieldGoalsAttempted'] || '',
+        ftPct: byName.freeThrowPct || '-',
+        reb: byName.totalRebounds || '-',
+        ast: byName.assists || '-'
+      };
+    }
+
+    function extractTopPlayersByTeam(boxPlayers, teamAbbr) {
+      if (!Array.isArray(boxPlayers)) return { players: [], hasExhibition: false, hasRecord: false };
+      const group = boxPlayers.find(p => (p.team?.abbreviation || '').toUpperCase() === teamAbbr.toUpperCase());
+      const statBlock = group?.statistics?.[0];
+      if (!statBlock || !Array.isArray(statBlock.athletes)) return { players: [], hasExhibition: false, hasRecord: false };
+
+      const labels = (statBlock.labels || statBlock.names || []).map(l => String(l).toUpperCase());
+      const idxPts = labels.indexOf('PTS');
+      const idxReb = labels.indexOf('REB');
+      const idxAst = labels.indexOf('AST');
+      const idxPm = labels.indexOf('+/-');
+      const idx3pt = labels.indexOf('3PT');
+
+      let hasExhibition = false;
+      let hasRecord = false;
+      const parsed = [];
+
+      for (const item of statBlock.athletes) {
+        if (item.didNotPlay || !Array.isArray(item.stats) || !item.stats.length) continue;
+        const pts = idxPts >= 0 ? Number(item.stats[idxPts]) || 0 : 0;
+        const reb = idxReb >= 0 ? Number(item.stats[idxReb]) || 0 : 0;
+        const ast = idxAst >= 0 ? Number(item.stats[idxAst]) || 0 : 0;
+        const pmRaw = idxPm >= 0 ? String(item.stats[idxPm] ?? '0') : '0';
+        const tptStr = idx3pt >= 0 ? String(item.stats[idx3pt] || '0-0') : '0-0';
+        const threesMade = Number(tptStr.split('-')[0]) || 0;
+
+        const ddCount = [pts >= 10, reb >= 10, ast >= 10].filter(Boolean).length;
+        if (pts >= 40 || ddCount === 3 || (pts >= 33 && (reb >= 12 || ast >= 11))) hasExhibition = true;
+        if (pts >= 50 || threesMade >= 9 || reb >= 20 || ast >= 16) hasRecord = true;
+
+        parsed.push({
+          name: item.athlete?.shortName || item.athlete?.displayName || 'Jugador',
+          team: teamAbbr,
+          pts,
+          reb,
+          ast,
+          pm: pmRaw === '' ? '0' : pmRaw,
+          impact: pts + reb * 1.15 + ast * 1.45
+        });
+      }
+
+      parsed.sort((a, b) => b.impact - a.impact || b.pts - a.pts);
+      return { players: parsed.slice(0, 5), hasExhibition, hasRecord };
+    }
+
+    function buildNbaGameModel(ev, summary) {
+      const comp = ev.competitions?.[0];
+      if (!comp) return null;
+      const awayComp = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[0];
+      const homeComp = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[1];
+      const statusState = comp.status?.type?.state || 'pre';
+
+      const parseTeam = (c) => ({
+        abbr: c.team?.abbreviation || 'NBA',
+        name: c.team?.shortDisplayName || c.team?.displayName || 'Equipo',
+        logo: c.team?.logo || c.team?.logos?.[0]?.href || '',
+        color: c.team?.color || '334155',
+        score: Number(c.score || 0),
+        linescores: (c.linescores || []).map(l => Number(l.value ?? l.displayValue ?? 0))
+      });
+
+      const away = parseTeam(awayComp);
+      const home = parseTeam(homeComp);
+
+      const model = {
+        id: ev.id,
+        date: ev.date,
+        state: statusState,
+        spainTime: formatSpainTime(ev.date),
+        away,
+        home,
+        rating: 0,
+        tags: [],
+        watchGuide: '',
+        narrativeParagraphs: [],
+        teamStats: { away: null, home: null },
+        awayTopPlayers: [],
+        homeTopPlayers: []
+      };
+
+      if (statusState !== 'post') return model;
+
+      // 1. Analyze Play-by-Play for real closing tension, blowouts, and comebacks (including near-comebacks)
+      const plays = summary?.plays || [];
+      let maxAwayLead = 0;
+      let maxHomeLead = 0;
+      let leadChanges = 0;
+      let prevLeader = 0;
+      let marginAt8Min = null;
+      let marginAt5Min = null;
+      let marginAt2Min = null;
+      let minMarginAfterBigAwayLead = 999;
+      let minMarginAfterBigHomeLead = 999;
+
+      if (plays.length > 0) {
+        for (const p of plays) {
+          const aSc = Number(p.awayScore);
+          const hSc = Number(p.homeScore);
+          if (Number.isNaN(aSc) || Number.isNaN(hSc)) continue;
+          const diff = aSc - hSc; // positive = away leads
+          const absDiff = Math.abs(diff);
+
+          if (diff > maxAwayLead) maxAwayLead = diff;
+          if (-diff > maxHomeLead) maxHomeLead = -diff;
+
+          // Track comebacks & near-comebacks ("amagos"): down 15+ and later back within 5 pts
+          if (maxAwayLead >= 15 && absDiff < minMarginAfterBigAwayLead) minMarginAfterBigAwayLead = absDiff;
+          if (maxHomeLead >= 15 && absDiff < minMarginAfterBigHomeLead) minMarginAfterBigHomeLead = absDiff;
+
+          const curLeader = diff > 0 ? 1 : diff < 0 ? -1 : prevLeader;
+          if (prevLeader !== 0 && curLeader !== prevLeader) leadChanges++;
+          if (curLeader !== 0) prevLeader = curLeader;
+
+          const period = Number(p.period?.number || 0);
+          const secsLeft = parseClockSeconds(p.clock?.displayValue);
+          if (period === 4) {
+            if (secsLeft <= 485 && marginAt8Min === null) marginAt8Min = absDiff;
+            if (secsLeft <= 305 && marginAt5Min === null) marginAt5Min = absDiff;
+            if (secsLeft <= 125 && marginAt2Min === null) marginAt2Min = absDiff;
+          }
+        }
+      }
+
+      const finalMargin = Math.abs(away.score - home.score);
+      const wentToOt = away.linescores.length > 4 || home.linescores.length > 4;
+      const maxLead = Math.max(maxAwayLead, maxHomeLead, finalMargin);
+
+      // Fallback margins if play-by-play wasn't available
+      if (marginAt5Min === null) {
+        const q3Away = (away.linescores[0] || 0) + (away.linescores[1] || 0) + (away.linescores[2] || 0);
+        const q3Home = (home.linescores[0] || 0) + (home.linescores[1] || 0) + (home.linescores[2] || 0);
+        marginAt5Min = Math.round((Math.abs(q3Away - q3Home) + finalMargin) / 2);
+      }
+      if (marginAt8Min === null) marginAt8Min = marginAt5Min;
+      if (marginAt2Min === null) marginAt2Min = finalMargin;
+
+      // 2. Explosive Quarter Detection (Q1-Q4) even in blowouts
+      let explosiveQuarterNum = null;
+      let bestExplosiveScore = 0;
+      const regQuarters = Math.min(4, away.linescores.length, home.linescores.length);
+      for (let q = 0; q < regQuarters; q++) {
+        const qa = away.linescores[q] || 0;
+        const qh = home.linescores[q] || 0;
+        const totalQ = qa + qh;
+        const maxTeamQ = Math.max(qa, qh);
+        const diffQ = Math.abs(qa - qh);
+        let qScore = 0;
+        if (maxTeamQ >= 39) qScore += (maxTeamQ - 35) * 2.5;
+        if (totalQ >= 68) qScore += (totalQ - 64) * 2;
+        if (diffQ >= 16) qScore += (diffQ - 13) * 1.5;
+        if (qScore > bestExplosiveScore && (maxTeamQ >= 39 || totalQ >= 68 || diffQ >= 17)) {
+          bestExplosiveScore = qScore;
+          explosiveQuarterNum = q + 1;
+        }
+      }
+
+      // 3. Extract Box Score Stats & Top 5 Players
+      const awayP = extractTopPlayersByTeam(summary?.boxscore?.players, away.abbr);
+      const homeP = extractTopPlayersByTeam(summary?.boxscore?.players, home.abbr);
+      model.awayTopPlayers = awayP.players;
+      model.homeTopPlayers = homeP.players;
+      model.teamStats = {
+        away: extractTeamStatsMap(summary?.boxscore?.teams, away.abbr),
+        home: extractTeamStatsMap(summary?.boxscore?.teams, home.abbr)
+      };
+
+      const possibleExhibition = awayP.hasExhibition || homeP.hasExhibition;
+      const possibleRecord = awayP.hasRecord || homeP.hasRecord;
+      const possibleComeback = (minMarginAfterBigAwayLead <= 5) || (minMarginAfterBigHomeLead <= 5);
+
+      // 4. Calibrated Rating Formula (Closing tension is king; penalize Q4 collapse blowouts; hide OT explicitly)
+      let rating = 5.0;
+      const diedInFourth = marginAt8Min <= 7 && finalMargin >= 18;
+      const isBlowout = finalMargin >= 17 && marginAt5Min >= 13;
+
+      if (wentToOt) {
+        rating = 9.0 + Math.min(0.8, (leadChanges * 0.05) + (possibleComeback ? 0.35 : 0));
+      } else if (diedInFourth) {
+        // Was close entering Q4, then someone ran away by 18+: user specifically dislikes this
+        rating = 3.2 - Math.min(1.2, (finalMargin - 18) * 0.08);
+      } else if (marginAt5Min <= 6 && finalMargin <= 5) {
+        rating = 8.4 + (finalMargin <= 3 ? 0.7 : 0.3) + (marginAt2Min <= 4 ? 0.3 : 0);
+      } else if (marginAt5Min <= 8 && finalMargin <= 8) {
+        rating = 7.5 + (finalMargin <= 6 ? 0.5 : 0.1);
+      } else if (marginAt5Min <= 8 && finalMargin <= 12) {
+        rating = 6.6;
+      } else if (finalMargin <= 9) {
+        rating = 6.2 + (marginAt2Min <= 6 ? 0.6 : 0);
+      } else if (finalMargin <= 14) {
+        rating = 4.6 + (marginAt5Min <= 10 ? 0.7 : 0);
+      } else {
+        rating = Math.max(1.2, 3.3 - (finalMargin - 15) * 0.1);
+      }
+
+      // Secondary bonuses (heavily dampened if the game was a blowout)
+      const bonusScale = (isBlowout || diedInFourth) ? 0.25 : 1.0;
+      if (possibleComeback) rating += 0.6 * bonusScale;
+      if (possibleExhibition) rating += 0.45 * bonusScale;
+      if (possibleRecord) rating += 0.55 * bonusScale;
+      if (leadChanges >= 8 && !isBlowout && !diedInFourth) rating += 0.35;
+
+      model.rating = Math.min(9.9, Math.max(1.0, Math.round(rating * 10) / 10));
+
+      // 5. Anti-Spoiler Tags ("Posible..." wording so winner is never spoiled)
+      const tags = [];
+      if (wentToOt || (marginAt5Min <= 8 && finalMargin <= 8 && !diedInFourth)) {
+        tags.push('🎯 Final caliente');
+      }
+      if (possibleComeback) {
+        tags.push('🔄 Posible remontada / Amago');
+      }
+      if (possibleExhibition) {
+        tags.push('🔥 Posible exhibición');
+      }
+      if (possibleRecord) {
+        tags.push('🏆 Posible récord');
+      }
+      if (explosiveQuarterNum) {
+        tags.push(`⚡ Cuarto explosivo (${explosiveQuarterNum}º)`);
+      }
+      if (leadChanges >= 9 && model.rating >= 7.0) {
+        tags.push('⚔️ Pulso constante');
+      }
+      if (!tags.length) {
+        tags.push(model.rating < 4.5 ? '💤 Sin emoción final' : '⚖️ Partido estándar');
+      }
+      model.tags = tags;
+
+      // 6. Watch Guide ("Qué tramo ver")
+      if (model.rating >= 8.3 && leadChanges >= 6) {
+        model.watchGuide = 'Partido completo: alternancias constantes y final de infarto.';
+      } else if (model.rating >= 7.6 && possibleComeback) {
+        model.watchGuide = 'Del 3er cuarto en adelante (aquí cambia el guion del partido).';
+      } else if (model.rating >= 7.4) {
+        model.watchGuide = explosiveQuarterNum && explosiveQuarterNum <= 2
+          ? `Ver el ${explosiveQuarterNum}º cuarto y el último cuarto completo.`
+          : 'Último cuarto completo (o desde mitad del 3º si tienes tiempo).';
+      } else if (model.rating >= 5.6) {
+        model.watchGuide = explosiveQuarterNum
+          ? `Ver el ${explosiveQuarterNum}º cuarto y los últimos 5-6 minutos.`
+          : 'Solo los últimos 5-6 minutos para ver cómo se resuelve.';
+      } else if (explosiveQuarterNum) {
+        model.watchGuide = `Sin emoción final, pero merece la pena echar un ojo al ${explosiveQuarterNum}º cuarto (cuarto explosivo) o leer el resumen.`;
+      } else {
+        model.watchGuide = 'Prescindible: mejor leer el resumen directamente.';
+      }
+
+      // 7. Longer Spanish 3-Paragraph Chronicle (inside Spoiler Resumen)
+      const winner = away.score >= home.score ? away : home;
+      const loser = away.score >= home.score ? home : away;
+      const wQ1 = winner.linescores[0] || 0;
+      const lQ1 = loser.linescores[0] || 0;
+      const wHalf = (winner.linescores[0] || 0) + (winner.linescores[1] || 0);
+      const lHalf = (loser.linescores[0] || 0) + (loser.linescores[1] || 0);
+      const halfDiff = wHalf - lHalf;
+
+      // Paragraph 1: Opening & Halftime
+      let p1 = `${winner.name} se llevó la victoria ante ${loser.name} por ${winner.score}-${loser.score}. `;
+      if (wQ1 - lQ1 >= 10) {
+        p1 += `El choque arrancó con un parcial contundente de ${winner.name} en el primer cuarto (${wQ1}-${lQ1}), marcando territorio desde el salto inicial. `;
+      } else if (lQ1 - wQ1 >= 10) {
+        p1 += `${loser.name} salió mucho más enchufado en el primer cuarto (${lQ1}-${wQ1}), obligando a ${winner.name} a remar a contracorriente. `;
+      } else {
+        p1 += `El primer cuarto fue bastante equilibrado (${wQ1}-${lQ1}), con ambos equipos tanteándose en ataque. `;
+      }
+
+      if (halfDiff >= 12) {
+        p1 += `Al descanso, ${winner.name} ya mandaba con claridad por ${wHalf}-${lHalf} (+${halfDiff}).`;
+      } else if (halfDiff <= -10) {
+        p1 += `Al descanso, sin embargo, era ${loser.name} quien dominaba el electrónico (${lHalf}-${wHalf}).`;
+      } else if (halfDiff === 0) {
+        p1 += `El marcador llegó empatado al descanso (${wHalf}-${lHalf}), dejando todo en el aire.`;
+      } else {
+        const halfLeadName = halfDiff > 0 ? winner.name : loser.name;
+        const hi = Math.max(wHalf, lHalf);
+        const lo = Math.min(wHalf, lHalf);
+        p1 += `Al descanso, ${halfLeadName} se marchaba con una ligera ventaja de ${hi}-${lo} (+${Math.abs(halfDiff)}).`;
+      }
+
+      // Paragraph 2: Second Half & Resolution
+      const wQ3 = winner.linescores[2] || 0;
+      const lQ3 = loser.linescores[2] || 0;
+      const wQ4 = winner.linescores[3] || 0;
+      const lQ4 = loser.linescores[3] || 0;
+      let p2 = '';
+      if (wQ3 - lQ3 >= 10) {
+        p2 += `Tras el paso por vestuarios, ${winner.name} rompió el guion en el tercer cuarto con un gran parcial de ${wQ3}-${lQ3}. `;
+      } else if (lQ3 - wQ3 >= 10) {
+        p2 += `${loser.name} reaccionó en el tercer periodo (${lQ3}-${wQ3}) metiendo presión antes del tramo decisivo. `;
+      } else {
+        p2 += `El tercer cuarto mantuvo el intercambio de golpes (${wQ3}-${lQ3}) antes de entrar en la recta final. `;
+      }
+
+      if (wentToOt) {
+        p2 += `La igualdad fue tan extrema que hizo falta la prórroga para decidir el ganador, donde ${winner.name} estuvo más certero en las posesiones clave.`;
+      } else if (finalMargin <= 6) {
+        p2 += `En un último cuarto de máxima tensión (${wQ4}-${lQ4}), ${winner.name} supo templar los nervios en los últimos minutos para amarrar un triunfo muy trabajado.`;
+      } else if (diedInFourth) {
+        p2 += `Aunque el partido llegó vivo al último periodo, ${winner.name} metió una marcha más en el cuarto definitivo (${wQ4}-${lQ4}) para abrir brecha sin respuesta.`;
+      } else if (finalMargin >= 16) {
+        p2 += `${winner.name} llegó a disfrutar de una renta máxima de ${maxLead} puntos y controló el ritmo con autoridad hasta la bocina final sin pasar apuros.`;
+      } else {
+        p2 += `En el último cuarto (${wQ4}-${lQ4}), ${winner.name} gestionó con solvencia su colchón para cerrar el triunfo sin sobresaltos graves.`;
+      }
+
+      // Paragraph 3: Individual Leaders
+      const winPlayers = winner.abbr === away.abbr ? model.awayTopPlayers : model.homeTopPlayers;
+      const losePlayers = loser.abbr === away.abbr ? model.awayTopPlayers : model.homeTopPlayers;
+      let p3 = '';
+      if (winPlayers.length) {
+        const star = winPlayers[0];
+        const second = winPlayers[1];
+        p3 = `A nivel individual, ${star.name} lideró a ${winner.name} con ${star.pts} puntos, ${star.reb} rebotes y ${star.ast} asistencias`;
+        if (second) p3 += `, bien secundado por ${second.name} (${second.pts} pts)`;
+        p3 += '.';
+        if (losePlayers.length) {
+          const oppStar = losePlayers[0];
+          p3 += ` Por parte de ${loser.name}, el más destacado fue ${oppStar.name} con ${oppStar.pts} puntos, ${oppStar.reb} rebotes y ${oppStar.ast} asistencias.`;
+        }
+      }
+
+      model.narrativeParagraphs = [p1, p2, p3].filter(Boolean);
+      return model;
+    }
+
+    function getRatingColors(rating) {
+      if (rating >= 7.8) return { text: 'text-emerald-400', bar: 'bg-emerald-400' };
+      if (rating >= 6.0) return { text: 'text-sky-400', bar: 'bg-sky-400' };
+      if (rating >= 4.2) return { text: 'text-amber-400', bar: 'bg-amber-400' };
+      return { text: 'text-slate-400', bar: 'bg-slate-500' };
+    }
+
+    function renderPmBadge(pm) {
+      const str = String(pm || '0').trim();
+      const val = parseInt(str, 10);
+      if (val > 0) {
+        return `<span class="inline-block px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 font-bold text-[11px] num-clean">${str.startsWith('+') ? str : '+' + val}</span>`;
+      }
+      if (val < 0) {
+        return `<span class="inline-block px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 font-bold text-[11px] num-clean">${val}</span>`;
+      }
+      return `<span class="inline-block px-1.5 py-0.5 rounded-md bg-white/[0.06] text-slate-400 font-semibold text-[11px] num-clean">0</span>`;
+    }
+
+    function renderNbaStatsTable(g) {
+      const a = g.teamStats?.away;
+      const h = g.teamStats?.home;
+      if (!a || !h || (a.fgPct === '-' && h.fgPct === '-')) return '';
+
+      const rows = [
+        { label: 'Tiros de campo', aVal: `${a.fgPct}%`, aSub: a.fgMa, hVal: `${h.fgPct}%`, hSub: h.fgMa, aNum: parseFloat(a.fgPct), hNum: parseFloat(h.fgPct) },
+        { label: 'Triples', aVal: `${a.tpPct}%`, aSub: a.tpMa, hVal: `${h.tpPct}%`, hSub: h.tpMa, aNum: parseFloat(a.tpPct), hNum: parseFloat(h.tpPct) },
+        { label: 'Tiros libres', aVal: `${a.ftPct}%`, aSub: '', hVal: `${h.ftPct}%`, hSub: '', aNum: parseFloat(a.ftPct), hNum: parseFloat(h.ftPct) },
+        { label: 'Rebotes', aVal: a.reb, aSub: '', hVal: h.reb, hSub: '', aNum: parseFloat(a.reb), hNum: parseFloat(h.reb) },
+        { label: 'Asistencias', aVal: a.ast, aSub: '', hVal: h.ast, hSub: '', aNum: parseFloat(a.ast), hNum: parseFloat(h.ast) }
+      ];
+
+      return `
+        <div class="rounded-2xl bg-[#0e131d] border border-white/[0.07] overflow-hidden">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center px-3.5 py-2.5 bg-white/[0.03] border-b border-white/[0.06]">
+            <div class="flex items-center gap-1.5">
+              <img src="${g.away.logo}" class="w-4 h-4 object-contain" />
+              <span class="text-[11px] font-extrabold tracking-wide text-slate-200">${g.away.abbr}</span>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Estadísticas</span>
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="text-[11px] font-extrabold tracking-wide text-slate-200">${g.home.abbr}</span>
+              <img src="${g.home.logo}" class="w-4 h-4 object-contain" />
+            </div>
+          </div>
+          <div class="divide-y divide-white/[0.05]">
+            ${rows.map(r => {
+              const aBetter = !Number.isNaN(r.aNum) && !Number.isNaN(r.hNum) && r.aNum > r.hNum;
+              const hBetter = !Number.isNaN(r.aNum) && !Number.isNaN(r.hNum) && r.hNum > r.aNum;
+              return `
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center px-3.5 py-2 text-xs num-clean">
+                  <div>
+                    <span class="${aBetter ? 'text-orange-300 font-extrabold' : 'text-slate-200 font-semibold'}">${r.aVal}</span>
+                    ${r.aSub ? `<span class="block text-[10px] text-slate-500">${r.aSub}</span>` : ''}
+                  </div>
+                  <span class="text-[11px] font-medium text-slate-400 text-center px-2">${r.label}</span>
+                  <div class="text-right">
+                    <span class="${hBetter ? 'text-orange-300 font-extrabold' : 'text-slate-200 font-semibold'}">${r.hVal}</span>
+                    ${r.hSub ? `<span class="block text-[10px] text-slate-500">${r.hSub}</span>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNbaTeamPlayersTable(team, players) {
+      if (!players || !players.length) return '';
+      return `
+        <div class="rounded-2xl bg-[#0e131d] border border-white/[0.07] overflow-hidden">
+          <div class="flex items-center justify-between px-3.5 py-2 bg-white/[0.03] border-b border-white/[0.06]">
+            <div class="flex items-center gap-2">
+              <img src="${team.logo}" class="w-4 h-4 object-contain" />
+              <span class="text-[11px] font-extrabold text-white tracking-wide">${team.name}</span>
+            </div>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Top 5</span>
+          </div>
+          <div class="grid grid-cols-[1fr_36px_34px_34px_46px] items-center px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 border-b border-white/[0.04]">
+            <span>Jugador</span>
+            <span class="text-right">PTS</span>
+            <span class="text-right">REB</span>
+            <span class="text-right">AST</span>
+            <span class="text-right">+/-</span>
+          </div>
+          <div class="divide-y divide-white/[0.04]">
+            ${players.map((p, idx) => `
+              <div class="grid grid-cols-[1fr_36px_34px_34px_46px] items-center px-3.5 py-2 text-xs num-clean ${idx === 0 ? 'bg-white/[0.02]' : ''}">
+                <span class="font-semibold ${idx === 0 ? 'text-white' : 'text-slate-300'} truncate pr-2">${p.name}</span>
+                <span class="text-right font-extrabold ${p.pts >= 25 ? 'text-orange-300' : 'text-white'}">${p.pts}</span>
+                <span class="text-right text-slate-300 font-medium">${p.reb}</span>
+                <span class="text-right text-slate-300 font-medium">${p.ast}</span>
+                <div class="text-right">${renderPmBadge(p.pm)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNbaList() {
+      const container = document.getElementById('nba-list');
+      if (!state.nbaGames.length) {
+        container.innerHTML = `
+          <div class="bg-[#141923]/90 border border-white/[0.07] rounded-2xl p-6 text-center space-y-1.5">
+            <div class="text-2xl">🏀</div>
+            <p class="text-sm font-bold text-slate-200">No hay partidos programados esta jornada</p>
+            <p class="text-xs text-slate-400">Usa las flechas de arriba para consultar otro día.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort: LIVE first, then unwatched finished by rating desc, then upcoming by time, then watched at the bottom
+      const sorted = [...state.nbaGames].sort((a, b) => {
+        const aWatched = !!state.watchedNba[a.id];
+        const bWatched = !!state.watchedNba[b.id];
+        if (aWatched !== bWatched) return aWatched ? 1 : -1;
+
+        const rank = (g) => g.state === 'in' ? 0 : g.state === 'post' ? 1 : 2;
+        if (rank(a) !== rank(b)) return rank(a) - rank(b);
+
+        if (a.state === 'post' && b.state === 'post') return b.rating - a.rating;
+        return new Date(a.date || 0) - new Date(b.date || 0);
+      });
+
+      container.innerHTML = sorted.map(g => {
+        const isWatched = !!state.watchedNba[g.id];
+        const isExpanded = !!state.nbaExpanded[g.id];
+        const spoilerStep = state.nbaSpoilerStep[g.id] || 0;
+        const grad = `linear-gradient(95deg, ${hexToRgba(g.away.color, 0.34)} 0%, rgba(20,25,35,0.96) 42%, rgba(20,25,35,0.96) 58%, ${hexToRgba(g.home.color, 0.34)} 100%)`;
+
+        let centerContent = '';
+        let barColor = 'bg-slate-600';
+        let barWidth = 0;
+
+        if (g.state === 'in') {
+          centerContent = `
+            <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/20 border border-red-500/40">
+              <span class="w-2 h-2 rounded-full bg-red-500 live-dot"></span>
+              <span class="text-xs font-black tracking-wider text-red-400">LIVE</span>
+            </div>
+          `;
+        } else if (g.state === 'pre') {
+          centerContent = `
+            <div class="flex flex-col items-center">
+              <span class="text-xl font-black tracking-tight text-white num-clean">${g.spainTime}</span>
+              <span class="text-[10px] text-slate-400 font-bold tracking-wider">VS</span>
+            </div>
+          `;
+        } else {
+          const rc = getRatingColors(g.rating);
+          barColor = rc.bar;
+          barWidth = Math.min(100, Math.round(g.rating * 10));
+          const formattedRating = g.rating.toFixed(1).replace('.', ',');
+          centerContent = `
+            <div class="flex items-baseline justify-center gap-0.5 num-clean">
+              <span class="text-4xl font-black tracking-tight ${rc.text}">${formattedRating}</span>
+              <span class="text-xs font-bold text-slate-500">/10</span>
+            </div>
+          `;
+        }
+
+        const qCount = Math.max(g.away.linescores.length, g.home.linescores.length);
+        const qHeaders = Array.from({ length: qCount }, (_, i) => i < 4 ? `Q${i + 1}` : `OT${i - 3}`);
+
+        return `
+          <article class="nba-card ${isWatched ? 'watched' : ''}" style="background:${grad};">
+            <!-- Clickable Card Top -->
+            <div onclick="${g.state === 'post' ? `toggleNbaExpand('${g.id}')` : ''}" class="${g.state === 'post' ? 'cursor-pointer' : ''} px-3.5 pt-3 pb-3.5">
+              <!-- Time & Watched Button -->
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-black/25 text-slate-300 num-clean">${g.spainTime}</span>
+                ${g.state === 'post' ? `
+                  <button onclick="event.stopPropagation(); toggleWatched('${g.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg border transition ${isWatched ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-black/25 text-slate-300 border-white/10 hover:bg-black/40'}">
+                    ${isWatched ? '✓ Visto' : '✓ Marcar visto'}
+                  </button>
+                ` : ''}
+              </div>
+
+              <!-- Logos + Center Rating -->
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-5 py-1">
+                <div class="flex justify-end">
+                  <div class="flex flex-col items-center gap-1">
+                    <img src="${g.away.logo}" alt="${g.away.abbr}" class="w-16 h-16 object-contain drop-shadow-md" onerror="this.style.display='none';" />
+                    <span class="text-xs font-extrabold tracking-wider text-slate-200">${g.away.abbr}</span>
+                  </div>
+                </div>
+
+                <div class="text-center min-w-[92px]">${centerContent}</div>
+
+                <div class="flex justify-start">
+                  <div class="flex flex-col items-center gap-1">
+                    <img src="${g.home.logo}" alt="${g.home.abbr}" class="w-16 h-16 object-contain drop-shadow-md" onerror="this.style.display='none';" />
+                    <span class="text-xs font-extrabold tracking-wider text-slate-200">${g.home.abbr}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar (Finished Games) -->
+            ${g.state === 'post' ? `
+              <div class="h-1.5 w-full bg-black/35">
+                <div class="h-full ${barColor} transition-all duration-500" style="width:${barWidth}%;"></div>
+              </div>
+            ` : ''}
+
+            <!-- Expanded Drawer (Anti-Spoiler Analysis + Optional Resumen) -->
+            ${g.state === 'post' && isExpanded ? `
+              <div class="bg-[#0d111a]/95 border-t border-white/[0.07] px-3.5 py-3.5 space-y-3">
+                <!-- Anti-Spoiler Tags -->
+                <div class="flex flex-wrap gap-1.5">
+                  ${g.tags.map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-xl bg-white/[0.06] border border-white/[0.09] text-slate-100">${t}</span>`).join('')}
+                </div>
+
+                <!-- Watch Guide -->
+                <div class="rounded-xl bg-emerald-500/[0.07] border border-emerald-500/25 p-3 space-y-1">
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">🎯 Qué tramo ver</div>
+                  <p class="text-xs text-slate-200 leading-relaxed font-medium">${g.watchGuide}</p>
+                </div>
+
+                <!-- Spoiler Resumen Section -->
+                ${spoilerStep === 0 ? `
+                  <button onclick="advanceNbaSpoiler('${g.id}', 1)" class="w-full py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-slate-200 transition">
+                    🔒 Resumen (Spoiler)
+                  </button>
+                ` : spoilerStep === 1 ? `
+                  <div class="flex gap-2">
+                    <button onclick="advanceNbaSpoiler('${g.id}', 2)" class="flex-1 py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-xs font-extrabold text-orange-200 transition">
+                      ⚠️ Confirmar: Ver resultado y crónica
+                    </button>
+                    <button onclick="advanceNbaSpoiler('${g.id}', 0)" class="px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-xs font-bold text-slate-400">
+                      Cancelar
+                    </button>
+                  </div>
+                ` : `
+                  <div class="rounded-2xl bg-[#131823] border border-white/10 p-3.5 space-y-3.5">
+                    <!-- Score Header -->
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <img src="${g.away.logo}" class="w-6 h-6 object-contain" />
+                          <span class="text-sm font-bold ${g.away.score > g.home.score ? 'text-white' : 'text-slate-400'}">${g.away.name}</span>
+                        </div>
+                        <span class="text-xl font-black num-clean ${g.away.score > g.home.score ? 'text-emerald-400' : 'text-slate-400'}">${g.away.score}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          <img src="${g.home.logo}" class="w-6 h-6 object-contain" />
+                          <span class="text-sm font-bold ${g.home.score > g.away.score ? 'text-white' : 'text-slate-400'}">${g.home.name}</span>
+                        </div>
+                        <span class="text-xl font-black num-clean ${g.home.score > g.away.score ? 'text-emerald-400' : 'text-slate-400'}">${g.home.score}</span>
+                      </div>
+                    </div>
+
+                    <!-- Modern Quarter-by-Quarter Table -->
+                    ${qCount > 0 ? `
+                      <div class="rounded-xl bg-[#0e131d] border border-white/[0.06] overflow-hidden">
+                        <div class="grid items-center px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500 bg-white/[0.025] border-b border-white/[0.05]" style="grid-template-columns: 76px repeat(${qCount}, minmax(0, 1fr));">
+                          <span>Equipo</span>
+                          ${qHeaders.map(q => `<span class="text-center">${q}</span>`).join('')}
+                        </div>
+                        <div class="divide-y divide-white/[0.04] text-xs num-clean">
+                          <div class="grid items-center px-3 py-2" style="grid-template-columns: 76px repeat(${qCount}, minmax(0, 1fr));">
+                            <span class="flex items-center gap-1.5 font-extrabold text-slate-200"><img src="${g.away.logo}" class="w-3.5 h-3.5 object-contain" />${g.away.abbr}</span>
+                            ${g.away.linescores.map((v, i) => `<span class="text-center font-semibold ${v > (g.home.linescores[i] || 0) ? 'text-white font-bold' : 'text-slate-400'}">${v}</span>`).join('')}
+                          </div>
+                          <div class="grid items-center px-3 py-2" style="grid-template-columns: 76px repeat(${qCount}, minmax(0, 1fr));">
+                            <span class="flex items-center gap-1.5 font-extrabold text-slate-200"><img src="${g.home.logo}" class="w-3.5 h-3.5 object-contain" />${g.home.abbr}</span>
+                            ${g.home.linescores.map((v, i) => `<span class="text-center font-semibold ${v > (g.away.linescores[i] || 0) ? 'text-white font-bold' : 'text-slate-400'}">${v}</span>`).join('')}
+                          </div>
+                        </div>
+                      </div>
+                    ` : ''}
+
+                    <!-- Spanish Chronicle Paragraphs -->
+                    <div class="space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                      ${g.narrativeParagraphs.map(p => `<p>${p}</p>`).join('')}
+                    </div>
+
+                    <!-- Team Comparative Stats Table -->
+                    ${renderNbaStatsTable(g)}
+
+                    <!-- Top 5 Players Per Team (PTS / REB / AST / +/-) -->
+                    <div class="space-y-2.5">
+                      ${renderNbaTeamPlayersTable(g.away, g.awayTopPlayers)}
+                      ${renderNbaTeamPlayersTable(g.home, g.homeTopPlayers)}
+                    </div>
+                  </div>
+                `}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleNbaExpand(id) {
+      state.nbaExpanded[id] = !state.nbaExpanded[id];
+      renderNbaList();
+    }
+
+    function toggleWatched(id) {
+      if (state.watchedNba[id]) delete state.watchedNba[id];
+      else state.watchedNba[id] = true;
+      saveWatched();
+      renderNbaList();
+    }
+
+    function advanceNbaSpoiler(id, step) {
+      state.nbaSpoilerStep[id] = step;
+      renderNbaList();
+    }
+
+    /* ==========================================================================
+       6. TAB 2: NFL — WEEKLY SCHEDULE, BILLS HIGHLIGHT & 40-MIN VERDICT
+    ========================================================================== */
+    function renderNflSkeletons() {
+      document.getElementById('nfl-list').innerHTML = Array.from({ length: 4 }).map(() => `
+        <div class="rounded-2xl bg-[#141923] border border-white/[0.07] p-4 space-y-3">
+          <div class="skeleton h-4 w-32 rounded"></div>
+          <div class="flex items-center justify-around py-1">
+            <div class="skeleton w-12 h-12 rounded-full"></div>
+            <div class="skeleton h-6 w-16 rounded-lg"></div>
+            <div class="skeleton w-12 h-12 rounded-full"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadNfl(force = false) {
+      setRefreshing(true);
+      renderNflSkeletons();
+
+      if (state.demoMode) {
+        document.getElementById('nfl-week-label').textContent = 'Semana 15 (Simulada)';
+        state.nflGames = getDemoNflGames();
+        renderNflList();
+        updateTimestamp();
+        setRefreshing(false);
+        return;
+      }
+
+      try {
+        let url = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard';
+        if (state.nflWeek !== null) {
+          url += `?seasontype=${state.nflSeasonType}&week=${state.nflWeek}`;
+        }
+        const data = await fetchJsonCached(url, force);
+
+        if (data?.season?.type) state.nflSeasonType = data.season.type;
+        if (data?.week?.number) state.nflWeek = data.week.number;
+        state.nflMaxWeek = state.nflSeasonType === 3 ? 5 : 18;
+
+        const weekLabel = state.nflSeasonType === 3
+          ? (data?.leagues?.[0]?.calendar?.find(c => Number(c.value) === 3)?.entries?.find(e => Number(e.value) === state.nflWeek)?.label || `Playoffs · Ronda ${state.nflWeek}`)
+          : `Semana ${state.nflWeek || ''}`;
+        document.getElementById('nfl-week-label').textContent = weekLabel;
+
+        const events = data?.events || [];
+        const enriched = events.map(ev => buildNflGameModel(ev)).filter(Boolean);
+        // Chronological order (Bills stay in their kickoff slot, highlighted)
+        enriched.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+        state.nflGames = enriched;
+        renderNflList();
+        updateTimestamp();
+      } catch {
+        document.getElementById('nfl-list').innerHTML = `
+          <div class="bg-[#141923] border border-red-500/20 rounded-2xl p-5 text-center space-y-2">
+            <p class="text-sm font-bold text-red-400">No se pudo cargar la jornada NFL</p>
+            <p class="text-xs text-slate-400">Pulsa Actualizar para reintentar.</p>
+          </div>
+        `;
+      } finally {
+        setRefreshing(false);
+      }
+    }
+
+    function shiftNflWeek(delta) {
+      if (state.nflWeek === null) state.nflWeek = 1;
+      let nextW = state.nflWeek + delta;
+      if (nextW < 1) {
+        if (state.nflSeasonType === 3) {
+          state.nflSeasonType = 2;
+          nextW = 18;
+        } else {
+          nextW = 1;
+        }
+      } else if (nextW > state.nflMaxWeek) {
+        if (state.nflSeasonType === 2) {
+          state.nflSeasonType = 3;
+          nextW = 1;
+        } else {
+          nextW = state.nflMaxWeek;
+        }
+      }
+      state.nflWeek = nextW;
+      loadNfl(false);
+    }
+
+    function toggleNflGlobalScores() {
+      state.nflGlobalScores = !state.nflGlobalScores;
+      const btn = document.getElementById('nfl-show-scores-btn');
+      const knob = document.getElementById('nfl-show-scores-knob');
+      btn.setAttribute('aria-checked', String(state.nflGlobalScores));
+      btn.classList.toggle('bg-emerald-500', state.nflGlobalScores);
+      btn.classList.toggle('bg-slate-700', !state.nflGlobalScores);
+      knob.style.transform = state.nflGlobalScores ? 'translateX(20px)' : 'translateX(0px)';
+      renderNflList();
+    }
+
+    function buildNflGameModel(ev) {
+      const comp = ev.competitions?.[0];
+      if (!comp) return null;
+      const awayComp = comp.competitors.find(c => c.homeAway === 'away') || comp.competitors[0];
+      const homeComp = comp.competitors.find(c => c.homeAway === 'home') || comp.competitors[1];
+      const statusState = comp.status?.type?.state || 'pre';
+
+      const parseTeam = (c) => ({
+        abbr: c.team?.abbreviation || 'NFL',
+        name: c.team?.shortDisplayName || c.team?.displayName || 'Equipo',
+        logo: c.team?.logo || c.team?.logos?.[0]?.href || '',
+        color: c.team?.color || '334155',
+        score: Number(c.score || 0),
+        linescores: (c.linescores || []).map(l => Number(l.value ?? l.displayValue ?? 0))
+      });
+
+      const away = parseTeam(awayComp);
+      const home = parseTeam(homeComp);
+      const isBills = away.abbr === 'BUF' || home.abbr === 'BUF';
+
+      let verdict = '⚖️ Entretenido';
+      let verdictTier = 'mid';
+      const bestOf = [];
+      const worstOf = [];
+      let narrative = '';
+      const leaders = [];
+
+      if (statusState === 'post') {
+        const diff = Math.abs(away.score - home.score);
+        const total = away.score + home.score;
+        const wentToOt = away.linescores.length > 4 || home.linescores.length > 4;
+        const aQ3 = (away.linescores[0] || 0) + (away.linescores[1] || 0) + (away.linescores[2] || 0);
+        const hQ3 = (home.linescores[0] || 0) + (home.linescores[1] || 0) + (home.linescores[2] || 0);
+        const diffAtQ3 = Math.abs(aQ3 - hQ3);
+        const q4Pts = (away.linescores[3] || 0) + (home.linescores[3] || 0);
+
+        if (wentToOt || diff <= 7 || (diff <= 10 && q4Pts >= 14)) {
+          verdict = '✅ Merece los 40 min';
+          verdictTier = 'high';
+        } else if (diff >= 17 || (diff >= 14 && diffAtQ3 >= 14)) {
+          verdict = '⏭️ Ahorra los 40 min';
+          verdictTier = 'low';
+        } else {
+          verdict = '⚖️ Entretenido';
+          verdictTier = 'mid';
+        }
+
+        if (wentToOt || diff <= 7) bestOf.push('Se mantiene vivo hasta los últimos minutos con máxima tensión.');
+        if (total >= 50) bestOf.push('Festival ofensivo con ritmo alto y muchas anotaciones.');
+        else if (total <= 30 && diff <= 7) bestOf.push('Guerra defensiva muy tensa donde cada yarda cuesta oro.');
+        if (q4Pts >= 17) bestOf.push('Último cuarto muy movido y lleno de alternativas.');
+        if (!bestOf.length) bestOf.push('Algunas series ofensivas aisladas con buenas jugadas.');
+
+        if (diff >= 18) worstOf.push('Un equipo abre brecha demasiado pronto y mata la emoción.');
+        if (diffAtQ3 >= 17 && diff >= 14) worstOf.push('Último cuarto prácticamente de trámite.');
+        if (total <= 24) worstOf.push('Ataques muy atascados y pocos touchdowns.');
+        if (!worstOf.length) worstOf.push('Algún tramo más trabado entre series, pero mantiene el interés.');
+
+        const winner = away.score >= home.score ? away : home;
+        const loser = away.score >= home.score ? home : away;
+        narrative = `${winner.name} se impuso a ${loser.name} por ${winner.score}-${loser.score}. `;
+        if (wentToOt) narrative += 'El encuentro fue tan parejo que tuvo que decidirse en la prórroga.';
+        else if (diff <= 7) narrative += 'Partido de máxima igualdad resuelto en los últimos drives del último cuarto.';
+        else if (diff >= 17) narrative += `${winner.name} dominó con claridad y sentenció el choque sin pasar apuros.`;
+        else narrative += `${winner.name} supo administrar su ventaja en la segunda mitad para asegurar el triunfo.`;
+
+        // Leaders from scoreboard
+        const catMap = { passingYards: 'Pase', rushingYards: 'Carrera', receivingYards: 'Recepción' };
+        (comp.leaders || []).forEach(cat => {
+          const label = catMap[cat.name];
+          const top = cat.leaders?.[0];
+          if (label && top) {
+            const teamAbbr = top.team?.id === awayComp.id ? away.abbr : home.abbr;
+            leaders.push({
+              cat: label,
+              name: top.athlete?.shortName || top.athlete?.displayName || 'Jugador',
+              team: teamAbbr,
+              val: top.displayValue || ''
+            });
+          }
+        });
+      }
+
+      return {
+        id: ev.id,
+        date: ev.date,
+        state: statusState,
+        spainDayTime: formatSpainDayTime(ev.date),
+        isBills,
+        away,
+        home,
+        verdict,
+        verdictTier,
+        bestOf,
+        worstOf,
+        narrative,
+        leaders
+      };
+    }
+
+    function renderNflList() {
+      const container = document.getElementById('nfl-list');
+      if (!state.nflGames.length) {
+        container.innerHTML = `
+          <div class="bg-[#141923]/90 border border-white/[0.07] rounded-2xl p-6 text-center space-y-1.5">
+            <div class="text-2xl">🏈</div>
+            <p class="text-sm font-bold text-slate-200">Sin partidos en esta semana</p>
+            <p class="text-xs text-slate-400">Usa las flechas para cambiar de semana.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.nflGames.map(g => {
+        const showScore = state.nflGlobalScores || !!state.nflIndividualScores[g.id];
+        const isExpanded = !!state.nflExpanded[g.id];
+        const spoilerStep = state.nflSpoilerStep[g.id] || 0;
+        const grad = `linear-gradient(95deg, ${hexToRgba(g.away.color, 0.34)} 0%, rgba(20,25,35,0.95) 42%, rgba(20,25,35,0.95) 58%, ${hexToRgba(g.home.color, 0.34)} 100%)`;
+
+        const verdictCls = g.verdictTier === 'high'
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+          : g.verdictTier === 'low'
+            ? 'bg-rose-500/15 text-rose-300 border-rose-500/35'
+            : 'bg-amber-500/15 text-amber-300 border-amber-500/35';
+
+        return `
+          <article class="rounded-2xl overflow-hidden border ${g.isBills ? 'bills-card' : 'border-white/[0.08]'} shadow-lg" style="background:${grad};">
+            <div onclick="${g.state === 'post' ? `toggleNflExpand('${g.id}')` : ''}" class="${g.state === 'post' ? 'cursor-pointer' : ''} px-3.5 py-3">
+              <!-- Top badges -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  ${g.isBills ? `<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-[#00338D] text-white border border-[#C60C30]">🦬 BILLS</span>` : ''}
+                  <span class="text-[11px] font-semibold text-slate-200">${g.spainDayTime}</span>
+                </div>
+
+                ${g.state === 'in' ? `
+                  <span class="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/40">
+                    <span class="w-1.5 h-1.5 rounded-full bg-red-500 live-dot"></span> LIVE
+                  </span>
+                ` : g.state === 'post' ? `
+                  <button onclick="event.stopPropagation(); toggleNflSingleScore('${g.id}')" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/25 hover:bg-black/40 border border-white/10 text-slate-300 transition">
+                    ${showScore ? '🙈 Ocultar' : '👁️ Ver resultado'}
+                  </button>
+                ` : `<span class="text-[11px] font-semibold text-slate-400">Próximo</span>`}
+              </div>
+
+              <!-- Teams & Score -->
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-4 py-1">
+                <div class="flex items-center justify-end gap-2.5">
+                  <img src="${g.away.logo}" alt="${g.away.abbr}" class="w-12 h-12 object-contain shrink-0 drop-shadow-md" />
+                  <span class="text-base font-black tracking-tight ${g.away.abbr === 'BUF' ? 'text-blue-300' : 'text-slate-100'}">${g.away.abbr}</span>
+                </div>
+
+                <div class="text-center min-w-[68px]">
+                  ${g.state === 'post' ? (
+                    showScore
+                      ? `<span class="text-xl font-black tracking-tight text-white num-clean">${g.away.score} <span class="text-slate-500">-</span> ${g.home.score}</span>`
+                      : `<span class="text-sm font-bold tracking-widest text-slate-400 bg-black/25 px-3 py-1 rounded-lg">•• - ••</span>`
+                  ) : `<span class="text-xs font-extrabold tracking-wider text-slate-400">VS</span>`}
+                </div>
+
+                <div class="flex items-center justify-start gap-2.5">
+                  <span class="text-base font-black tracking-tight ${g.home.abbr === 'BUF' ? 'text-blue-300' : 'text-slate-100'}">${g.home.abbr}</span>
+                  <img src="${g.home.logo}" alt="${g.home.abbr}" class="w-12 h-12 object-contain shrink-0 drop-shadow-md" />
+                </div>
+              </div>
+
+              ${g.state === 'post' && !isExpanded ? `
+                <div class="mt-2.5 pt-2 border-t border-white/[0.06] flex items-center justify-between">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg border ${verdictCls}">${g.verdict}</span>
+                  <span class="text-[10px] text-slate-400 font-medium">Pulsa para ver análisis ▾</span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Expanded NFL 40-min Verdict -->
+            ${g.state === 'post' && isExpanded ? `
+              <div class="bg-[#0d111a]/95 border-t border-white/[0.07] px-3.5 py-3.5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold px-3 py-1 rounded-xl border ${verdictCls}">${g.verdict}</span>
+                  <span class="text-[10px] text-slate-500">Guía 40 min</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2">
+                  <div class="rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-emerald-400 mb-1">👍 Lo mejor del partido</div>
+                    <ul class="text-xs text-slate-200 space-y-1">
+                      ${g.bestOf.map(b => `<li>• ${b}</li>`).join('')}
+                    </ul>
+                  </div>
+
+                  <div class="rounded-xl bg-rose-500/[0.06] border border-rose-500/20 p-2.5">
+                    <div class="text-[10px] font-bold uppercase text-rose-400 mb-1">👎 Lo peor del partido</div>
+                    <ul class="text-xs text-slate-300 space-y-1">
+                      ${g.worstOf.map(w => `<li>• ${w}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+
+                ${spoilerStep === 0 ? `
+                  <button onclick="advanceNflSpoiler('${g.id}', 1)" class="w-full py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-xs font-bold text-slate-300">
+                    🔒 Ver Resumen (Spoiler)
+                  </button>
+                ` : `
+                  <div class="rounded-xl bg-[#141923] border border-white/10 p-3 space-y-2.5">
+                    <div class="flex items-center justify-between text-sm font-black text-white num-clean">
+                      <span>${g.away.name} ${g.away.score}</span>
+                      <span class="text-slate-500">-</span>
+                      <span>${g.home.score} ${g.home.name}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${g.narrative}</p>
+                    ${g.leaders.length ? `
+                      <div class="pt-1.5 border-t border-white/[0.06] space-y-1">
+                        ${g.leaders.map(l => `
+                          <div class="flex justify-between text-[11px] num-clean">
+                            <span class="text-slate-400">${l.cat} · <b class="text-slate-200">${l.name}</b> (${l.team})</span>
+                            <span class="text-emerald-300 font-bold">${l.val}</span>
+                          </div>
+                        `).join('')}
+                      </div>
+                    ` : ''}
+                  </div>
+                `}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleNflExpand(id) {
+      state.nflExpanded[id] = !state.nflExpanded[id];
+      renderNflList();
+    }
+
+    function toggleNflSingleScore(id) {
+      state.nflIndividualScores[id] = !state.nflIndividualScores[id];
+      renderNflList();
+    }
+
+    function advanceNflSpoiler(id, step) {
+      state.nflSpoilerStep[id] = step;
+      state.nflIndividualScores[id] = true;
+      renderNflList();
+    }
+
+    /* ==========================================================================
+       7. TAB 3: CALENDARIO (BUFFALO SABRES NHL & TORONTO BLUE JAYS MLB)
+    ========================================================================== */
+    async function loadCalendar(force = false) {
+      setRefreshing(true);
+      if (state.demoMode) {
+        state.calEvents = getDemoCalEvents();
+        state.calLoaded = true;
+        state.calSelectedDay = getSpainDateKey(new Date().toISOString());
+        renderCalendarAll();
+        updateTimestamp();
+        setRefreshing(false);
+        return;
+      }
+
+      try {
+        const [nhlRes, mlbRes, mlbNextRes] = await Promise.allSettled([
+          fetchJsonCached('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/buf/schedule', force),
+          fetchJsonCached('https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/tor/schedule', force),
+          fetchJsonCached(`https://site.api.espn.com/apis/site/v2/sports/baseball/mlb/teams/tor/schedule?season=${new Date().getFullYear() + 1}`, force)
+        ]);
+
+        const all = [];
+        if (nhlRes.status === 'fulfilled') {
+          all.push(...parseTeamSchedule(nhlRes.value, 'buf', 'NHL', 'Buffalo Sabres'));
+        }
+        if (mlbRes.status === 'fulfilled') {
+          all.push(...parseTeamSchedule(mlbRes.value, 'tor', 'MLB', 'Toronto Blue Jays'));
+        }
+        if (mlbNextRes.status === 'fulfilled') {
+          const nextMlb = parseTeamSchedule(mlbNextRes.value, 'tor', 'MLB', 'Toronto Blue Jays');
+          const existingIds = new Set(all.map(e => e.id));
+          nextMlb.forEach(e => { if (!existingIds.has(e.id)) all.push(e); });
+        }
+
+        all.sort((a, b) => new Date(a.date) - new Date(b.date));
+        state.calEvents = all;
+        state.calLoaded = true;
+        if (!state.calSelectedDay) {
+          state.calSelectedDay = getSpainDateKey(new Date().toISOString());
+        }
+        renderCalendarAll();
+        updateTimestamp();
+      } catch {
+        document.getElementById('cal-tonight-box').innerHTML = `
+          <p class="text-xs text-red-400 text-center">No se pudo cargar el calendario. Pulsa Actualizar.</p>
+        `;
+      } finally {
+        setRefreshing(false);
+      }
+    }
+
+    function parseTeamSchedule(data, teamKey, league, teamFullName) {
+      const events = data?.events || [];
+      return events.map(ev => {
+        const comp = ev.competitions?.[0];
+        if (!comp) return null;
+        const myTeam = comp.competitors.find(c => c.team?.abbreviation?.toLowerCase() === teamKey) || comp.competitors[0];
+        const opp = comp.competitors.find(c => c !== myTeam) || comp.competitors[1];
+        const statusState = comp.status?.type?.state || 'pre';
+
+        const myScore = myTeam?.score?.value ?? Number(myTeam?.score || 0);
+        const oppScore = opp?.score?.value ?? Number(opp?.score || 0);
+
+        return {
+          id: `${teamKey}_${ev.id}`,
+          teamKey,
+          league,
+          date: ev.date,
+          spainDateKey: getSpainDateKey(ev.date),
+          spainDayTime: formatSpainDayTime(ev.date),
+          spainTime: formatSpainTime(ev.date),
+          isHome: myTeam?.homeAway === 'home',
+          state: statusState,
+          myTeam: {
+            abbr: myTeam?.team?.abbreviation || teamKey.toUpperCase(),
+            name: teamFullName,
+            logo: myTeam?.team?.logos?.[0]?.href || myTeam?.team?.logo || '',
+            score: myScore
+          },
+          opp: {
+            abbr: opp?.team?.abbreviation || 'RIV',
+            name: opp?.team?.shortDisplayName || opp?.team?.displayName || 'Rival',
+            logo: opp?.team?.logos?.[0]?.href || opp?.team?.logo || '',
+            score: oppScore
+          },
+          won: myScore > oppScore
+        };
+      }).filter(Boolean);
+    }
+
+    function setCalFilter(f) {
+      state.calFilter = f;
+      ['all', 'buf', 'tor'].forEach(k => {
+        const btn = document.getElementById(`cal-filter-${k}`);
+        if (k === f) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30 whitespace-nowrap';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#141923] text-slate-400 border border-white/[0.07] whitespace-nowrap';
+        }
+      });
+      renderCalendarAll();
+    }
+
+    function setCalView(v) {
+      state.calView = v;
+      document.getElementById('cal-view-calendar').className = v === 'calendar'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
+      document.getElementById('cal-view-list').className = v === 'list'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400';
+      document.getElementById('cal-month-container').classList.toggle('hidden', v === 'list');
+      renderCalGamesList();
+    }
+
+    function shiftCalMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; }
+      if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; }
+      renderCalGrid();
+    }
+
+    function renderCalendarAll() {
+      renderCalTonightBox();
+      renderCalGrid();
+      renderCalGamesList();
+    }
+
+    function renderCalTonightBox() {
+      const box = document.getElementById('cal-tonight-box');
+      const now = new Date();
+      const windowEnd = new Date(now.getTime() + 26 * 3600 * 1000);
+
+      const renderTeamStatus = (teamKey, emoji, label, accent) => {
+        const teamEvs = state.calEvents.filter(e => e.teamKey === teamKey);
+        const tonight = teamEvs.find(e => {
+          const dt = new Date(e.date);
+          return dt >= new Date(now.getTime() - 3 * 3600 * 1000) && dt <= windowEnd && e.state !== 'post';
+        });
+        if (tonight) {
+          return `
+            <div class="flex items-center justify-between gap-2 py-1.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-sm">${emoji}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold ${accent} truncate">${label} juegan hoy/madrugada</div>
+                  <div class="text-[11px] text-slate-300 truncate">${tonight.spainDayTime} vs ${tonight.opp.name}</div>
+                </div>
+              </div>
+              ${tonight.opp.logo ? `<img src="${tonight.opp.logo}" class="w-7 h-7 object-contain shrink-0" />` : ''}
+            </div>
+          `;
+        }
+        const nextEv = teamEvs.find(e => new Date(e.date) > now && e.state === 'pre');
+        return `
+          <div class="flex items-center justify-between gap-2 py-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-sm opacity-70">${emoji}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-300">${label}: hoy no juegan</div>
+                <div class="text-[11px] text-slate-500 truncate">${nextEv ? `Próximo: ${nextEv.spainDayTime} vs ${nextEv.opp.name}` : 'Fuera de temporada / Sin fecha próxima'}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      box.innerHTML = `
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">🌙 Esta noche / Próximos</div>
+        <div class="divide-y divide-white/[0.06]">
+          ${renderTeamStatus('buf', '🏒', 'Sabres', 'text-sky-300')}
+          ${renderTeamStatus('tor', '⚾', 'Blue Jays', 'text-emerald-300')}
+        </div>
+      `;
+    }
+
+    function renderCalGrid() {
+      document.getElementById('cal-month-title').textContent = `${MONTHS_ES[state.calMonth]} ${state.calYear}`;
+      const grid = document.getElementById('cal-grid');
+      const filtered = state.calEvents.filter(e => state.calFilter === 'all' || e.teamKey === state.calFilter);
+
+      const byDay = {};
+      filtered.forEach(e => {
+        if (!byDay[e.spainDateKey]) byDay[e.spainDateKey] = [];
+        byDay[e.spainDateKey].push(e);
+      });
+
+      const firstDay = new Date(state.calYear, state.calMonth, 1);
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const todayKey = getSpainDateKey(new Date().toISOString());
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) html += `<div></div>`;
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${state.calYear}-${String(state.calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayEvs = byDay[key] || [];
+        const hasBuf = dayEvs.some(e => e.teamKey === 'buf');
+        const hasTor = dayEvs.some(e => e.teamKey === 'tor');
+        const isToday = key === todayKey;
+        const isSel = key === state.calSelectedDay;
+
+        let compClass = 'text-slate-300 hover:bg-white/[0.06]';
+        if (hasBuf && hasTor) compClass = 'has-both';
+        else if (hasBuf) compClass = 'has-nhl';
+        else if (hasTor) compClass = 'has-mlb';
+        else if (isToday) compClass = 'today text-blue-300';
+
+        html += `
+          <button onclick="selectCalDay('${key}')" class="cal-day ${compClass} ${isSel ? 'selected' : ''}">
+            <span>${d}</span>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function selectCalDay(key) {
+      state.calSelectedDay = key;
+      renderCalGrid();
+      renderCalGamesList();
+    }
+
+    function renderCalGamesList() {
+      const container = document.getElementById('cal-games-list');
+      const filtered = state.calEvents.filter(e => state.calFilter === 'all' || e.teamKey === state.calFilter);
+
+      let listToShow = [];
+      if (state.calView === 'calendar') {
+        listToShow = filtered.filter(e => e.spainDateKey === state.calSelectedDay);
+        if (!listToShow.length) {
+          container.innerHTML = `
+            <div class="bg-[#141923] border border-white/[0.06] rounded-2xl p-4 text-center text-xs text-slate-400">
+              No hay partidos el <b class="text-slate-200">${state.calSelectedDay}</b>. Toca un día coloreado.
+            </div>
+          `;
+          return;
+        }
+      } else {
+        const now = Date.now();
+        const past = filtered.filter(e => new Date(e.date).getTime() < now).slice(-5);
+        const upcoming = filtered.filter(e => new Date(e.date).getTime() >= now).slice(0, 15);
+        listToShow = [...past, ...upcoming];
+        if (!listToShow.length) {
+          container.innerHTML = `<div class="bg-[#141923] rounded-2xl p-5 text-center text-xs text-slate-400">Sin partidos disponibles para este filtro.</div>`;
+          return;
+        }
+      }
+
+      container.innerHTML = listToShow.map(e => {
+        const isBuf = e.teamKey === 'buf';
+        const accentBorder = isBuf ? 'border-l-[#38bdf8]' : 'border-l-[#22c55e]';
+        const revealed = !!state.calRevealed[e.id];
+
+        return `
+          <div class="bg-[#141923] border border-white/[0.07] border-l-4 ${accentBorder} rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold ${isBuf ? 'text-sky-300' : 'text-emerald-300'}">${isBuf ? '🏒 NHL · Sabres' : '⚾ MLB · Blue Jays'}</span>
+              <span class="text-slate-400 font-medium">${e.spainDayTime}</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${e.myTeam.logo ? `<img src="${e.myTeam.logo}" class="w-8 h-8 object-contain" />` : ''}
+                <div>
+                  <div class="text-xs font-extrabold text-white">${e.isHome ? 'vs' : '@'} ${e.opp.name}</div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-400 font-semibold">${e.isHome ? 'Casa' : 'Fuera'}</span>
+                </div>
+              </div>
+              ${e.opp.logo ? `<img src="${e.opp.logo}" class="w-8 h-8 object-contain" />` : ''}
+            </div>
+
+            ${e.state === 'post' ? (
+              revealed ? `
+                <div onclick="toggleCalReveal('${e.id}')" class="cursor-pointer flex items-center justify-between px-3 py-2 rounded-xl ${e.won ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-300' : 'bg-rose-500/15 border border-rose-500/30 text-rose-300'}">
+                  <span class="text-xs font-extrabold">${e.won ? 'Victoria' : 'Derrota'}</span>
+                  <span class="text-sm font-black num-clean">${e.myTeam.score} - ${e.opp.score}</span>
+                </div>
+              ` : `
+                <button onclick="toggleCalReveal('${e.id}')" class="w-full py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 text-xs font-bold text-slate-200 transition">
+                  👁️ Ver resultado
+                </button>
+              `
+            ) : e.state === 'in' ? `
+              <div class="text-center text-xs font-bold text-red-400">🔴 En directo ahora</div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCalReveal(id) {
+      state.calRevealed[id] = !state.calRevealed[id];
+      renderCalGamesList();
+    }
+
+    /* ==========================================================================
+       8. DEMO DATA (ONLY USED IF USER TOGGLES "MODO PRUEBA")
+    ========================================================================== */
+    function getDemoNbaGames() {
+      return [
+        {
+          id: 'demo_live', state: 'in', spainTime: '04:30',
+          away: { abbr: 'LAL', name: 'Lakers', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/lal.png', color: '552583', score: 0, linescores: [] },
+          home: { abbr: 'GSW', name: 'Warriors', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/gs.png', color: '1D428A', score: 0, linescores: [] },
+          rating: 0, tags: [], watchGuide: '', narrativeParagraphs: [], teamStats: { away: null, home: null }, awayTopPlayers: [], homeTopPlayers: []
+        },
+        {
+          id: 'demo_1', state: 'post', spainTime: '02:00',
+          away: { abbr: 'BOS', name: 'Celtics', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/bos.png', color: '007A33', score: 118, linescores: [28, 26, 31, 33] },
+          home: { abbr: 'DEN', name: 'Nuggets', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/den.png', color: '0E2240', score: 116, linescores: [30, 32, 24, 30] },
+          rating: 9.2,
+          tags: ['🎯 Final caliente', '🔄 Posible remontada / Amago', '🔥 Posible exhibición', '⚡ Cuarto explosivo (4º)'],
+          watchGuide: 'Del 3er cuarto en adelante (aquí cambia el guion del partido).',
+          narrativeParagraphs: [
+            'Celtics se llevó la victoria ante Nuggets por 118-116. El primer cuarto fue bastante equilibrado (28-30), y al descanso Nuggets mandaba por 62-54 (+8).',
+            'Tras el descanso, Celtics dio un golpe sobre la mesa con un parcial de 31-24 en el tercer periodo. En un último cuarto de máxima tensión (33-30), supieron ejecutar mejor las últimas posesiones para cerrar un triunfo muy trabajado.',
+            'A nivel individual, J. Tatum lideró a Celtics con 41 puntos, 9 rebotes y 6 asistencias, mientras que N. Jokic sostuvo a los locales con 34 puntos, 14 rebotes y 11 asistencias.'
+          ],
+          teamStats: {
+            away: { fgPct: '49.4', fgMa: '43-87', tpPct: '41.0', tpMa: '16-39', ftPct: '84.2', reb: '44', ast: '27' },
+            home: { fgPct: '47.7', fgMa: '42-88', tpPct: '35.5', tpMa: '11-31', ftPct: '80.8', reb: '46', ast: '29' }
+          },
+          awayTopPlayers: [
+            { name: 'J. Tatum', team: 'BOS', pts: 41, reb: 9, ast: 6, pm: '+11' },
+            { name: 'J. Brown', team: 'BOS', pts: 24, reb: 6, ast: 4, pm: '+6' },
+            { name: 'D. White', team: 'BOS', pts: 18, reb: 4, ast: 7, pm: '+9' },
+            { name: 'K. Porzingis', team: 'BOS', pts: 16, reb: 8, ast: 2, pm: '+3' },
+            { name: 'J. Holiday', team: 'BOS', pts: 11, reb: 5, ast: 6, pm: '-2' }
+          ],
+          homeTopPlayers: [
+            { name: 'N. Jokic', team: 'DEN', pts: 34, reb: 14, ast: 11, pm: '+4' },
+            { name: 'J. Murray', team: 'DEN', pts: 26, reb: 4, ast: 8, pm: '-3' },
+            { name: 'M. Porter Jr.', team: 'DEN', pts: 19, reb: 7, ast: 2, pm: '-6' },
+            { name: 'A. Gordon', team: 'DEN', pts: 15, reb: 8, ast: 3, pm: '-1' },
+            { name: 'C. Braun', team: 'DEN', pts: 12, reb: 4, ast: 2, pm: '-7' }
+          ]
+        },
+        {
+          id: 'demo_2', state: 'post', spainTime: '01:00',
+          away: { abbr: 'MIL', name: 'Bucks', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/mil.png', color: '00471B', score: 96, linescores: [21, 20, 25, 30] },
+          home: { abbr: 'CLE', name: 'Cavaliers', logo: 'https://a.espncdn.com/i/teamlogos/nba/500/cle.png', color: '860038', score: 124, linescores: [39, 32, 31, 22] },
+          rating: 1.9,
+          tags: ['⚡ Cuarto explosivo (1º)'],
+          watchGuide: 'Sin emoción final, pero merece la pena echar un ojo al 1º cuarto (cuarto explosivo) o leer el resumen.',
+          narrativeParagraphs: [
+            'Cavaliers se llevó la victoria ante Bucks por 124-96. El choque arrancó con un parcial demoledor a favor de Cavaliers (39-21 en el primer cuarto) y al descanso ya dominaban por 71-41.',
+            'Cavaliers controló el ritmo con autoridad durante toda la segunda parte sin pasar apuros hasta la bocina final.',
+            'D. Mitchell lideró a los ganadores con 31 puntos, 4 rebotes y 7 asistencias.'
+          ],
+          teamStats: {
+            away: { fgPct: '41.8', fgMa: '36-86', tpPct: '29.4', tpMa: '10-34', ftPct: '77.8', reb: '39', ast: '21' },
+            home: { fgPct: '55.1', fgMa: '49-89', tpPct: '45.0', tpMa: '18-40', ftPct: '80.0', reb: '51', ast: '32' }
+          },
+          awayTopPlayers: [
+            { name: 'G. Antetokounmpo', team: 'MIL', pts: 28, reb: 11, ast: 5, pm: '-18' },
+            { name: 'D. Lillard', team: 'MIL', pts: 21, reb: 3, ast: 6, pm: '-22' },
+            { name: 'B. Portis', team: 'MIL', pts: 14, reb: 8, ast: 1, pm: '-14' },
+            { name: 'B. Lopez', team: 'MIL', pts: 11, reb: 5, ast: 2, pm: '-19' },
+            { name: 'G. Trent Jr.', team: 'MIL', pts: 9, reb: 2, ast: 1, pm: '-11' }
+          ],
+          homeTopPlayers: [
+            { name: 'D. Mitchell', team: 'CLE', pts: 31, reb: 4, ast: 7, pm: '+24' },
+            { name: 'D. Garland', team: 'CLE', pts: 22, reb: 2, ast: 9, pm: '+21' },
+            { name: 'E. Mobley', team: 'CLE', pts: 19, reb: 11, ast: 4, pm: '+26' },
+            { name: 'J. Allen', team: 'CLE', pts: 17, reb: 13, ast: 2, pm: '+19' },
+            { name: 'C. LeVert', team: 'CLE', pts: 14, reb: 4, ast: 5, pm: '+15' }
+          ]
+        }
+      ];
+    }
+
+    function getDemoNflGames() {
+      return [
+        {
+          id: 'nfl_demo_1', state: 'post', date: new Date().toISOString(), spainDayTime: 'Dom 22:25', isBills: true,
+          away: { abbr: 'BUF', name: 'Bills', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/buf.png', color: '00338D', score: 31, linescores: [7, 10, 7, 7] },
+          home: { abbr: 'DET', name: 'Lions', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/det.png', color: '0076B6', score: 28, linescores: [7, 7, 7, 7] },
+          verdict: '✅ Merece los 40 min', verdictTier: 'high',
+          bestOf: ['Se decide en los últimos minutos con máxima tensión.', 'Festival ofensivo con ritmo alto y muchos puntos.'],
+          worstOf: ['Algún tramo más trabado entre series, pero mantiene el interés.'],
+          narrative: 'Bills venció a Lions por 31-28. El encuentro se mantuvo vivo hasta el último drive.',
+          leaders: [{ cat: 'Pase', name: 'J. Allen', team: 'BUF', val: '312 YDS, 3 TD' }]
+        },
+        {
+          id: 'nfl_demo_2', state: 'post', date: new Date(Date.now() + 3600000).toISOString(), spainDayTime: 'Lun 02:20', isBills: false,
+          away: { abbr: 'CHI', name: 'Bears', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/chi.png', color: '0B162A', score: 10, linescores: [3, 0, 7, 0] },
+          home: { abbr: 'GB', name: 'Packers', logo: 'https://a.espncdn.com/i/teamlogos/nfl/500/gb.png', color: '203731', score: 41, linescores: [14, 14, 10, 3] },
+          verdict: '⏭️ Ahorra los 40 min', verdictTier: 'low',
+          bestOf: ['Algunas series ofensivas aisladas con buenas jugadas.'],
+          worstOf: ['Un equipo abre brecha demasiado pronto y mata la emoción.', 'Último cuarto prácticamente de trámite.'],
+          narrative: 'Packers venció a Bears por 41-10. Dominó con autoridad y sentenció sin sufrir.',
+          leaders: []
+        }
+      ];
+    }
+
+    function getDemoCalEvents() {
+      const todayIso = new Date().toISOString();
+      const key = getSpainDateKey(todayIso);
+      return [
+        {
+          id: 'buf_demo', teamKey: 'buf', league: 'NHL', date: todayIso, spainDateKey: key,
+          spainDayTime: 'Hoy · 01:00', spainTime: '01:00', isHome: true, state: 'post', won: true,
+          myTeam: { abbr: 'BUF', name: 'Buffalo Sabres', logo: 'https://a.espncdn.com/i/teamlogos/nhl/500/buf.png', score: 4 },
+          opp: { abbr: 'TOR', name: 'Maple Leafs', logo: 'https://a.espncdn.com/i/teamlogos/nhl/500/tor.png', score: 2 }
+        }
+      ];
+    }
+
+    /* ==========================================================================
+       9. INIT & PWA MANIFEST
+    ========================================================================== */
+    function initPwaManifest() {
+      try {
+        const iconHref = document.getElementById('app-favicon')?.href || '';
+        const manifest = {
+          name: 'CourtSide',
+          short_name: 'CourtSide',
+          description: 'NBA y NFL sin spoilers + Calendario Buffalo Sabres y Toronto Blue Jays',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#170c06',
+          theme_color: '#170c06',
+          icons: iconHref ? [{ src: iconHref, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }] : []
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch {}
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initPwaManifest();
+      document.documentElement.style.backgroundColor = '#170c06';
+      state.nbaDateStr = getUsEtDateStr(-1); // Default: Anoche
+      updateNbaModeUI();
+      loadNba(false);
+    });
+  </script>
+</body>
+</html>
